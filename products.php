@@ -46,11 +46,10 @@ if ($qText !== '') {
 }
 
 $orderBy = match ($sort) {
-    'price_asc'  => 'CASE WHEN p.price IS NULL THEN 1 ELSE 0 END, p.price ASC',
     'price_desc' => 'CASE WHEN p.price IS NULL THEN 1 ELSE 0 END, p.price DESC',
     'name'       => 'p.name ASC',
     'new'        => 'p.id DESC',
-    default      => 'p.is_featured DESC, p.sort, p.id',
+    default      => PRICE_ORDER, // price_asc мөн энд орно
 };
 if (isset($phrase) && $sort === 'default') {
     $orderBy = "CASE WHEN p.search LIKE ? THEN 0 ELSE 1 END, " . $orderBy;
@@ -138,7 +137,7 @@ require __DIR__ . '/includes/header.php';
         <?php foreach (['cat' => $catSlug, 'brand' => $brandSlug, 'q' => $qText] as $k => $v): if ($v !== ''): ?><input type="hidden" name="<?= $k ?>" value="<?= e($v) ?>"><?php endif; endforeach; ?>
         <label for="sort">Эрэмбэ:</label>
         <select id="sort" name="sort" onchange="this.form.submit()">
-          <?php foreach (['default' => 'Санал болгох', 'new' => 'Шинэ', 'name' => 'Нэрээр', 'price_asc' => 'Үнэ: багаас их', 'price_desc' => 'Үнэ: ихээс бага'] as $k => $v): ?>
+          <?php foreach (['default' => 'Үнэ: багаас их', 'price_desc' => 'Үнэ: ихээс бага', 'new' => 'Шинэ', 'name' => 'Нэрээр'] as $k => $v): ?>
             <option value="<?= $k ?>" <?= $sort === $k ? 'selected' : '' ?>><?= $v ?></option>
           <?php endforeach; ?>
         </select>

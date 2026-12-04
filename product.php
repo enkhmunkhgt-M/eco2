@@ -14,7 +14,7 @@ if (!$p) {
 q('UPDATE products SET views = views + 1 WHERE id = ?', [$p['id']]);
 $images  = rows('SELECT * FROM product_images WHERE product_id = ? ORDER BY sort, id', [$p['id']]);
 $specs   = parse_specs($p['specs']);
-$related = rows(product_select() . ' WHERE p.is_active = 1 AND p.category_id = ? AND p.id <> ? ORDER BY p.sort, p.id LIMIT 8', [$p['category_id'], $p['id']]);
+$related = rows(product_select() . ' WHERE p.is_active = 1 AND p.category_id = ? AND p.id <> ? ORDER BY ' . PRICE_ORDER . ' LIMIT 8', [$p['category_id'], $p['id']]);
 $cat     = row('SELECT * FROM categories WHERE id = ?', [$p['category_id']]);
 $parent  = $cat && $cat['parent_id'] ? row('SELECT * FROM categories WHERE id = ?', [$cat['parent_id']]) : null;
 $pct     = discount_pct($p);
@@ -68,7 +68,7 @@ require __DIR__ . '/includes/header.php';
           <?php if ($p['price']): ?>
             <b><?= money($p['price']) ?></b>
             <?php if ($pct): ?><s><?= money($p['old_price']) ?></s><span class="badge badge-sale">-<?= $pct ?>%</span><?php endif; ?>
-            <small>НӨАТ орсон үнэ<?= $p['price_note'] ? ' · ' . e($p['price_note']) : '' ?></small>
+            <?php if ($p['price_note']): ?><small><?= e($p['price_note']) ?></small><?php endif; ?>
           <?php else: ?>
             <span class="price-ask lg">Үнийн санал авах</span>
             <small>Суурилуулалт, тохиргооноос хамаарч үнэ өөрчлөгдөнө.</small>

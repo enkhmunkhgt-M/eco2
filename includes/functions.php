@@ -362,3 +362,6 @@ function category_tree(): array
     foreach ($all as $c) if ($c['parent_id'] && isset($tree[$c['parent_id']])) $tree[$c['parent_id']]['children'][] = $c;
     return array_values($tree);
 }
+
+/** Бүтээгдэхүүний анхдагч эрэмбэ: хямдаас үнэтэй рүү, үнэгүй ("Үнийн санал авах") нь хамгийн сүүлд */
+const PRICE_ORDER = 'CASE WHEN p.price IS NULL THEN 1 ELSE 0 END, p.price ASC, p.sort, p.id';

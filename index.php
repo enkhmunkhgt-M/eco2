@@ -4,8 +4,8 @@ require __DIR__ . '/includes/bootstrap.php';
 $activeNav = 'home';
 $banners   = rows('SELECT * FROM banners WHERE is_active = 1 ORDER BY sort, id');
 $cats      = category_tree();
-$featured  = rows(product_select() . ' WHERE p.is_active = 1 AND p.is_featured = 1 ORDER BY p.sort, p.id LIMIT 8');
-$deals     = rows(product_select() . ' WHERE p.is_active = 1 AND p.is_deal = 1 ORDER BY p.sort, p.id LIMIT 8');
+$featured  = rows(product_select() . ' WHERE p.is_active = 1 AND p.is_featured = 1 ORDER BY ' . PRICE_ORDER . ' LIMIT 8');
+$deals     = rows(product_select() . ' WHERE p.is_active = 1 AND p.is_deal = 1 ORDER BY ' . PRICE_ORDER . ' LIMIT 8');
 $brands    = rows('SELECT * FROM brands WHERE is_active = 1 ORDER BY sort, name');
 $posts     = rows('SELECT * FROM posts WHERE is_published = 1 ORDER BY published_at DESC, id DESC LIMIT 3');
 $dealEnd   = setting('deal_end');
@@ -15,7 +15,7 @@ $rowsByCat = [];
 foreach ($cats as $c) {
     $ids = category_ids((int) $c['id']);
     $in  = implode(',', array_fill(0, count($ids), '?'));
-    $items = rows(product_select() . " WHERE p.is_active = 1 AND p.category_id IN ($in) ORDER BY p.is_featured DESC, p.sort, p.id LIMIT 10", $ids);
+    $items = rows(product_select() . " WHERE p.is_active = 1 AND p.category_id IN ($in) ORDER BY " . PRICE_ORDER . " LIMIT 10", $ids);
     if ($items) $rowsByCat[] = ['cat' => $c, 'items' => $items];
 }
 

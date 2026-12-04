@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
-$items     = rows(product_select() . ' WHERE p.is_active = 1 AND p.is_deal = 1 ORDER BY p.sort, p.id');
+$items     = rows(product_select() . ' WHERE p.is_active = 1 AND p.is_deal = 1 ORDER BY ' . PRICE_ORDER);
 $dealEnd   = setting('deal_end');
 $pageTitle = 'Онцгой санал';
 $activeNav = 'deals';
